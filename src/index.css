@@ -1,0 +1,369 @@
+@import "tailwindcss";
+
+@theme {
+  --font-script: "Great Vibes", "Brush Script MT", cursive;
+  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --font-caps: "Cinzel", "Times New Roman", serif;
+
+  --color-gold-100: #fff6dc;
+  --color-gold-200: #f9e7b3;
+  --color-gold-300: #f3d27a;
+  --color-gold-400: #e4b95a;
+  --color-gold-500: #d4a53a;
+  --color-gold-600: #c08f2c;
+  --color-gold-700: #a2741f;
+  --color-cream: #f7ead2;
+  --color-navy-950: #060a1e;
+  --color-navy-900: #0b1030;
+  --color-navy-800: #141a4a;
+  --color-cocoa-900: #3a2110;
+  --color-cocoa-800: #4a2c17;
+  --color-cocoa-700: #6b3f23;
+
+  --animate-kenburns: kenburns 28s ease-in-out infinite alternate;
+  --animate-twinkle: twinkle 2.4s ease-in-out infinite;
+  --animate-float: floaty 5s ease-in-out infinite;
+  --animate-heartbeat: heartbeat 2.2s ease-in-out infinite;
+  --animate-sway: sway 5s ease-in-out infinite;
+  --animate-moon: moonbreathe 6.5s ease-in-out infinite;
+  --animate-breeze: breezesway 6s ease-in-out infinite;
+  --animate-bob: petalbob 5.5s ease-in-out infinite;
+  --animate-firework: fireworkpulse 3.8s ease-in-out infinite;
+  --animate-bounce-x: bouncex 1.6s ease-in-out infinite;
+  --animate-ring: ringpulse 2.6s ease-out infinite;
+  --animate-fade-in: fadein 1.2s ease-out both;
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1) translate(0, 0);
+  }
+  to {
+    transform: scale(1.08) translate(-1%, -1.2%);
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  18% {
+    background-position:
+      230% 0,
+      0 0;
+  }
+  58%,
+  100% {
+    background-position:
+      -130% 0,
+      0 0;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.25) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(30deg);
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  22% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+  48% {
+    opacity: 0.62;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  74% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+@keyframes glowpulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(1.14);
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.22);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.14);
+  }
+  70% {
+    transform: scale(1);
+  }
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes moonbreathe {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 22px rgba(255, 220, 145, 0.42));
+  }
+  50% {
+    transform: scale(1.035);
+    filter: drop-shadow(0 0 38px rgba(255, 225, 160, 0.72));
+  }
+}
+
+@keyframes breezesway {
+  0%,
+  100% {
+    transform: rotate(-1.2deg) translateY(0);
+  }
+  50% {
+    transform: rotate(1.2deg) translateY(-1.5px);
+  }
+}
+
+@keyframes petalbob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scale(1.012);
+  }
+}
+
+@keyframes fireworkpulse {
+  0%,
+  100% {
+    opacity: 0.82;
+    transform: scale(0.975);
+    filter: drop-shadow(0 0 8px rgba(255, 200, 110, 0.35));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 20px rgba(255, 215, 130, 0.75));
+  }
+}
+
+@keyframes bouncex {
+  0%,
+  100% {
+    transform: translateX(0);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateX(6px);
+    opacity: 1;
+  }
+}
+
+@keyframes ringpulse {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(243, 210, 122, 0.6),
+      0 0 26px rgba(243, 210, 122, 0.4);
+  }
+  70% {
+    box-shadow:
+      0 0 0 14px rgba(243, 210, 122, 0),
+      0 0 26px rgba(243, 210, 122, 0.4);
+  }
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(243, 210, 122, 0),
+      0 0 26px rgba(243, 210, 122, 0.4);
+  }
+}
+
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ---------- Gold gradient text with a travelling shimmer ---------- */
+.gold-text {
+  display: inline-block;
+  padding: 0.08em 0.18em;
+  background-image:
+    linear-gradient(
+      110deg,
+      rgba(255, 255, 255, 0) 38%,
+      rgba(255, 255, 255, 0.75) 50%,
+      rgba(255, 255, 255, 0) 62%
+    ),
+    linear-gradient(
+      180deg,
+      #fff6d2 0%,
+      #f8dd95 28%,
+      #dcae47 52%,
+      #fae8b4 72%,
+      #c2912f 100%
+    );
+  background-size:
+    260% 100%,
+    100% 100%;
+  background-position:
+    230% 0,
+    0 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  animation: shimmer 6.5s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px rgba(255, 206, 110, 0.4))
+    drop-shadow(0 2px 6px rgba(4, 7, 24, 0.88))
+    drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
+}
+
+.gold-text-dark {
+  display: inline-block;
+  padding: 0.08em 0.18em;
+  background-image: linear-gradient(180deg, #5a3417 0%, #3a2110 55%, #6b3f23 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+.text-glow {
+  text-shadow:
+    0 2px 10px rgba(4, 7, 24, 0.94),
+    0 0 18px rgba(4, 7, 24, 0.8),
+    0 0 12px rgba(255, 220, 150, 0.42),
+    0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.text-shadow-soft {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+/* ---------- Aged parchment card ---------- */
+.parchment {
+  background-color: #efdcb8;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 251, 238, 0.95) 0%, rgba(255, 251, 238, 0) 55%),
+    radial-gradient(ellipse at 12% 88%, rgba(168, 118, 58, 0.3) 0%, rgba(168, 118, 58, 0) 42%),
+    radial-gradient(ellipse at 92% 72%, rgba(168, 118, 58, 0.24) 0%, rgba(168, 118, 58, 0) 40%),
+    linear-gradient(180deg, #f7e9cb 0%, #eedbb3 50%, #e2c797 100%);
+}
+
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.26 0 0 0 0 0.1 0 0 0 0.5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  mix-blend-mode: multiply;
+}
+
+.stage {
+  container-type: size;
+  --u: min(1cqw, calc(1cqh * 941 / 1672));
+}
+
+.origin-box {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.nav-btn {
+  display: inline-flex;
+  height: clamp(1.85rem, calc(7.5 * var(--u)), 2.25rem);
+  width: clamp(1.85rem, calc(7.5 * var(--u)), 2.25rem);
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 1px solid rgba(243, 210, 122, 0.4);
+  background: rgba(11, 16, 48, 0.45);
+  color: #f9e7b3;
+  backdrop-filter: blur(6px);
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    opacity 0.25s ease;
+}
+.nav-btn:hover:not(:disabled) {
+  background: rgba(243, 210, 122, 0.2);
+  transform: scale(1.08);
+}
+.nav-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.field {
+  width: 100%;
+  border-radius: 0.65rem;
+  border: 1px solid rgba(160, 112, 44, 0.55);
+  background: rgba(255, 252, 244, 0.65);
+  padding: 0.55rem 0.8rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: #3a2110;
+  outline: none;
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+.field::placeholder {
+  color: rgba(107, 63, 35, 0.5);
+}
+.field:focus {
+  border-color: #c08f2c;
+  box-shadow: 0 0 0 3px rgba(212, 165, 58, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gold-text,
+  .animate-kenburns,
+  .animate-sway,
+  .animate-moon,
+  .animate-breeze,
+  .animate-bob,
+  .animate-firework {
+    animation: none;
+  }
+}
