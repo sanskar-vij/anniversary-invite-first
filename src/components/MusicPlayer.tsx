@@ -24,6 +24,7 @@ export function MusicPlayer() {
 
     const removeGestureListeners = () => {
       window.removeEventListener("pointerdown", onFirstGesture, { capture: true });
+      window.removeEventListener("click", onFirstGesture, { capture: true });
       window.removeEventListener("touchstart", onFirstGesture, { capture: true });
       window.removeEventListener("keydown", onFirstGesture, { capture: true });
     };
@@ -54,8 +55,10 @@ export function MusicPlayer() {
 
     // Unlock audio on the first user gesture if the browser blocked initial autoplay
     window.addEventListener("pointerdown", onFirstGesture, { capture: true, passive: true });
+    window.addEventListener("click", onFirstGesture, { capture: true, passive: true });
     window.addEventListener("touchstart", onFirstGesture, { capture: true, passive: true });
     window.addEventListener("keydown", onFirstGesture, { capture: true });
+    audio.addEventListener("canplay", tryStart);
 
     // Pause immediately when switching tabs / minimizing / locking screen
     const onVisibility = () => {
@@ -99,6 +102,7 @@ export function MusicPlayer() {
 
     return () => {
       removeGestureListeners();
+      audio.removeEventListener("canplay", tryStart);
       document.removeEventListener("visibilitychange", onVisibility);
       document.removeEventListener("freeze", onFreeze);
       window.removeEventListener("pagehide", onPageHide);

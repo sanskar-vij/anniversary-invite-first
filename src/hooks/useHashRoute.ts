@@ -6,16 +6,14 @@ function readIndex(ids: readonly string[]) {
   return i < 0 ? 0 : i;
 }
 
-/** Keeps the current page in the URL hash (#/cover, #/invitation, …) so every design is a separate page. */
+/** Keeps the current page in the URL hash (#/cover, #/invitation, …) while always starting on page 1 on load. */
 export function useHashRoute(ids: readonly string[]) {
-  const [index, setIndex] = useState(() => readIndex(ids));
+  const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState(1);
-  const indexRef = useRef(index);
+  const indexRef = useRef(0);
 
   useEffect(() => {
-    if (!window.location.hash) {
-      window.history.replaceState(null, "", `#/${ids[0]}`);
-    }
+    window.history.replaceState(null, "", `#/${ids[0]}`);
     const onHash = () => {
       const i = readIndex(ids);
       setDirection(i >= indexRef.current ? 1 : -1);

@@ -37,25 +37,26 @@ const pageVariants: Variants = {
 export default function App() {
   const { index, direction, go } = useHashRoute(PAGE_IDS);
   const [rsvpOpen, setRsvpOpen] = useState(false);
+  const [revealed, setRevealed] = useState(false);
   const [introDone, setIntroDone] = useState(false);
   const isWide = useMediaQuery("(min-width: 461px)");
 
   const swipe = useSwipe({
     onSwipeLeft: () => go(index + 1),
     onSwipeRight: () => go(index - 1),
-    enabled: !rsvpOpen,
+    enabled: !rsvpOpen && introDone,
   });
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setRsvpOpen(false);
-      if (rsvpOpen) return;
+      if (rsvpOpen || !introDone) return;
       if (e.key === "ArrowRight") go(index + 1);
       if (e.key === "ArrowLeft") go(index - 1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [index, go, rsvpOpen]);
+  }, [index, go, rsvpOpen, introDone]);
 
   const openRsvp = () => setRsvpOpen(true);
 
@@ -103,15 +104,18 @@ export default function App() {
             className="absolute inset-0 overflow-hidden"
             aria-label={PAGE_IDS[index]}
           >
-            {pages[index]}
+            {revealed && pages[index]}
           </motion.section>
         </AnimatePresence>
 
         <MusicPlayer />
         <Nav index={index} onGo={go} />
         <RsvpModal open={rsvpOpen} onClose={() => setRsvpOpen(false)} />
-        {!introDone && <ReelIntro onDone={() => setIntroDone(true)} />}
       </div>
+
+      {!introDone && (
+        <ReelIntro onUnfold={() => setRevealed(true)} onDone={() => setIntroDone(true)} />
+      )}
     </div>
   );
 }
