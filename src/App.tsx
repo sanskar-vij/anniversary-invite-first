@@ -1,11 +1,13 @@
 import { AnimatePresence, motion, type Variants } from "framer-motion";
 import { useEffect, useState } from "react";
-import bgCover from "@/assets/bg-cover.jpg";
-import bgInvite from "@/assets/bg-invite.jpg";
-import bgJourney from "@/assets/bg-journey.jpg";
-import bgRsvp from "@/assets/bg-rsvp.jpg";
+import bgCover from "@/assets/bg-cover.webp";
+import bgInvite from "@/assets/bg-invite.webp";
+import bgJourney from "@/assets/bg-journey.webp";
+import bgRsvp from "@/assets/bg-rsvp.webp";
 import FxCanvas from "@/components/FxCanvas";
+import { MusicPlayer } from "@/components/MusicPlayer";
 import { Nav } from "@/components/Nav";
+import { ReelIntro } from "@/components/ReelIntro";
 import { RsvpModal } from "@/components/RsvpModal";
 import { PAGE_IDS } from "@/data/event";
 import { useHashRoute } from "@/hooks/useHashRoute";
@@ -35,6 +37,7 @@ const pageVariants: Variants = {
 export default function App() {
   const { index, direction, go } = useHashRoute(PAGE_IDS);
   const [rsvpOpen, setRsvpOpen] = useState(false);
+  const [introDone, setIntroDone] = useState(false);
   const isWide = useMediaQuery("(min-width: 461px)");
 
   const swipe = useSwipe({
@@ -104,8 +107,10 @@ export default function App() {
           </motion.section>
         </AnimatePresence>
 
+        <MusicPlayer />
         <Nav index={index} onGo={go} />
         <RsvpModal open={rsvpOpen} onClose={() => setRsvpOpen(false)} />
+        {!introDone && <ReelIntro onDone={() => setIntroDone(true)} />}
       </div>
     </div>
   );

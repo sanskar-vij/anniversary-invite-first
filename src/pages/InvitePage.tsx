@@ -1,10 +1,10 @@
 import type { ReactNode } from "react";
-import inviteBg from "@/assets/scene/invite-bg.jpg";
-import inviteBottomFlowers from "@/assets/scene/invite-bottom-flowers.png";
-import inviteChampagne from "@/assets/scene/invite-champagne.png";
-import inviteLantern1 from "@/assets/scene/invite-lantern-1.png";
-import inviteLantern2 from "@/assets/scene/invite-lantern-2.png";
-import inviteTopFlowers from "@/assets/scene/invite-top-flowers.png";
+import inviteBg from "@/assets/scene/invite-bg.webp";
+import inviteBottomFlowers from "@/assets/scene/invite-bottom-flowers.webp";
+import inviteChampagne from "@/assets/scene/invite-champagne.webp";
+import inviteLantern1 from "@/assets/scene/invite-lantern-1.webp";
+import inviteLantern2 from "@/assets/scene/invite-lantern-2.webp";
+import inviteTopFlowers from "@/assets/scene/invite-top-flowers.webp";
 import FxCanvas from "@/components/FxCanvas";
 import { Glow, SceneFrame, Twinkle } from "@/components/Effects";
 import { CalendarIcon, ClockIcon, HeartDivider, HeartIcon, PinIcon } from "@/components/Ornament";

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import bgRsvp from "@/assets/bg-rsvp.jpg";
+import bgRsvp from "@/assets/bg-rsvp.webp";
 import FxCanvas from "@/components/FxCanvas";
 import { Glow, SceneFrame, Twinkle } from "@/components/Effects";
 import { HeartDivider, HeartIcon } from "@/components/Ornament";
@@ -17,7 +17,7 @@ export default function RsvpPage({ onRsvp }: { onRsvp: () => void }) {
       <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_54%_32%_at_72%_80%,rgba(5,8,28,0.65)_0%,transparent_100%)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[28%] bg-gradient-to-t from-navy-950/75 via-navy-950/30 to-transparent" />
 
-      {/* lanterns, candles, fireworks & palace glow */}
+      {/* lanterns, candles & palace glow */}
       <Glow x="19%" y="31%" size="18cqw" color="rgba(255,190,90,0.8)" kind="flicker" duration={2.9} delay={0.2} />
       <Glow x="31%" y="21%" size="18cqw" color="rgba(255,190,90,0.8)" kind="flicker" duration={3.3} delay={0.8} />
       <Glow x="8.5%" y="83%" size="26cqw" color="rgba(255,185,80,0.85)" kind="flicker" duration={2.5} />
@@ -25,7 +25,6 @@ export default function RsvpPage({ onRsvp }: { onRsvp: () => void }) {
       <Glow x="75%" y="57%" size="8cqw" color="rgba(255,190,90,0.8)" kind="flicker" duration={2.4} delay={0.4} />
       <Glow x="81%" y="59%" size="10cqw" color="rgba(255,190,90,0.8)" kind="flicker" duration={2.8} delay={1.0} />
       <Glow x="89%" y="61%" size="10cqw" color="rgba(255,190,90,0.8)" kind="flicker" duration={2.6} delay={0.7} />
-      <Glow x="41%" y="24%" size="34cqw" color="rgba(255,205,120,0.38)" duration={3.8} />
       <Glow x="91%" y="52%" size="28cqw" color="rgba(255,205,120,0.42)" duration={5.5} />
 
       <FxCanvas layers={["stars", "sparkles", "fireworks", "hearts"]} />
@@ -65,7 +64,7 @@ export default function RsvpPage({ onRsvp }: { onRsvp: () => void }) {
       </RevealGroup>
 
       {/* ------- footer (positioned in open dark lower-right patio) ------- */}
-      <RevealGroup delay={1.8} className="absolute right-[3%] bottom-[10%] left-[48%] z-10 text-center">
+      <RevealGroup delay={1.8} className="absolute right-[3%] bottom-[11.2%] left-[48%] z-10 text-center">
         <Reveal>
           <p className="font-serif text-[length:calc(3.4*var(--u))] leading-snug italic text-cream text-glow">
             {EVENT.rsvpOutro[0]}

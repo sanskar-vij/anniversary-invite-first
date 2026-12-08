@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from "react";
 import filmVideo from "@/assets/film.webm";
-import journeyBg from "@/assets/scene/journey-bg.jpg";
-import journeyCamera from "@/assets/scene/journey-camera.png";
-import journeyCandlesRoses from "@/assets/scene/journey-candles-roses.png";
-import journeyFilmstrip from "@/assets/scene/journey-filmstrip.png";
-import journeyLantern from "@/assets/scene/journey-lantern.png";
+import journeyBg from "@/assets/scene/journey-bg.webp";
+import journeyCamera from "@/assets/scene/journey-camera.webp";
+import journeyCandlesRoses from "@/assets/scene/journey-candles-roses.webp";
+import journeyFilmstrip from "@/assets/scene/journey-filmstrip.webp";
+import journeyLantern from "@/assets/scene/journey-lantern.webp";
 import { ChromaVideo } from "@/components/ChromaVideo";
 import FxCanvas from "@/components/FxCanvas";
 import { Glow, SceneFrame, Twinkle } from "@/components/Effects";
@@ -145,7 +145,7 @@ export default function JourneyPage() {
       </RevealGroup>
 
       {/* ------- closing line (clear of candles on the bottom-left) ------- */}
-      <RevealGroup delay={2.5} className="absolute right-[2%] bottom-[11.2%] left-[39%] z-10 text-center">
+      <RevealGroup delay={2.5} className="absolute right-[2%] bottom-[12%] left-[39%] z-10 text-center">
         <Reveal variant={zoomIn}>
           <span className="gold-text font-script text-[length:calc(7.8*var(--u))] leading-[1.1] whitespace-nowrap">
             Let's Celebrate

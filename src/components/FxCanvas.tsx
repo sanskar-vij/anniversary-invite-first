@@ -62,6 +62,7 @@ interface Firework {
   vy: number;
   state: "rising" | "burst";
   color: string;
+  flash: number;
   sparks: Spark[];
   trail: { x: number; y: number }[];
 }
@@ -130,34 +131,38 @@ export default function FxCanvas({ layers, className, density = 1 }: FxCanvasPro
       phase: Math.random() * Math.PI * 2,
       alpha: rand(0.35, 0.8),
     });
-    const newFirework = (): Firework => {
-      const ty = rand(0.08, 0.4) * h;
-      const y0 = h * 0.62;
-      return {
-        x: rand(0.15, 0.9) * w,
-        y: y0,
+    const newFirework = (immediateBurst = false): Firework => {
+      const ty = rand(0.11, 0.36) * h;
+      const y0 = h * 0.54;
+      const f: Firework = {
+        x: rand(0.18, 0.56) * w,
+        y: immediateBurst ? ty : y0,
         ty,
-        vy: (y0 - ty) / rand(38, 55),
-        state: "rising",
+        vy: (y0 - ty) / rand(34, 48),
+        state: immediateBurst ? "burst" : "rising",
         color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+        flash: immediateBurst ? 1 : 0,
         sparks: [],
         trail: [],
       };
+      if (immediateBurst) burst(f);
+      return f;
     };
     const burst = (f: Firework) => {
-      const n = Math.round(rand(50, 80));
+      f.flash = 1;
+      const n = Math.round(rand(75, 115));
       for (let i = 0; i < n; i++) {
         const a = Math.random() * Math.PI * 2;
-        const sp = 3.4 * Math.sqrt(Math.random()) + 0.3;
+        const sp = 3.8 * Math.sqrt(Math.random()) + 0.45;
         f.sparks.push({
           x: f.x,
           y: f.y,
           vx: Math.cos(a) * sp,
           vy: Math.sin(a) * sp,
           life: 0,
-          maxLife: rand(55, 95),
-          r: rand(0.8, 1.8),
-          color: Math.random() < 0.8 ? f.color : "#ffffff",
+          maxLife: rand(60, 105),
+          r: rand(0.9, 2.2),
+          color: Math.random() < 0.78 ? f.color : "#ffffff",
         });
       }
     };
@@ -184,7 +189,8 @@ export default function FxCanvas({ layers, className, density = 1 }: FxCanvasPro
       hearts = has("hearts")
         ? Array.from({ length: Math.round(10 * density) }, () => newHeart(true))
         : [];
-      fireworks = [];
+      fireworks = has("fireworks") ? [newFirework(true), newFirework()] : [];
+      nextFirework = 650;
     };
 
     const resize = () => {
@@ -295,17 +301,17 @@ export default function FxCanvas({ layers, className, density = 1 }: FxCanvasPro
         nextFirework -= dt * 16.667;
         if (nextFirework <= 0) {
           fireworks.push(newFirework());
-          nextFirework = rand(900, 1900);
+          nextFirework = rand(750, 1450);
         }
         for (let i = fireworks.length - 1; i >= 0; i--) {
           const f = fireworks[i];
           if (f.state === "rising") {
             f.y -= f.vy * dt;
             f.trail.push({ x: f.x + Math.sin(t * 0.3) * 0.6, y: f.y });
-            if (f.trail.length > 9) f.trail.shift();
-            ctx.globalAlpha = 0.9;
+            if (f.trail.length > 10) f.trail.shift();
+            ctx.globalAlpha = 0.92;
             ctx.strokeStyle = f.color;
-            ctx.lineWidth = 1.4;
+            ctx.lineWidth = 1.6;
             ctx.beginPath();
             ctx.moveTo(f.trail[0].x, f.trail[0].y);
             for (const p of f.trail) ctx.lineTo(p.x, p.y);
@@ -315,6 +321,18 @@ export default function FxCanvas({ layers, className, density = 1 }: FxCanvasPro
               burst(f);
             }
           } else {
+            if (f.flash > 0.01) {
+              f.flash *= Math.pow(0.86, dt);
+              const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, 38 * (1.2 - f.flash * 0.4));
+              g.addColorStop(0, "rgba(255, 245, 210, 0.75)");
+              g.addColorStop(0.4, "rgba(255, 200, 110, 0.25)");
+              g.addColorStop(1, "rgba(255, 180, 80, 0)");
+              ctx.globalAlpha = f.flash;
+              ctx.fillStyle = g;
+              ctx.beginPath();
+              ctx.arc(f.x, f.y, 42, 0, Math.PI * 2);
+              ctx.fill();
+            }
             let alive = false;
             for (const s of f.sparks) {
               if (s.life >= s.maxLife) continue;
@@ -322,16 +340,21 @@ export default function FxCanvas({ layers, className, density = 1 }: FxCanvasPro
               s.life += dt;
               const fr = Math.pow(0.97, dt);
               s.vx *= fr;
-              s.vy = s.vy * fr + 0.035 * dt;
+              s.vy = s.vy * fr + 0.032 * dt;
               s.x += s.vx * dt;
               s.y += s.vy * dt;
-              const a = 1 - s.life / s.maxLife;
+              const progress = s.life / s.maxLife;
+              const twinkle = progress > 0.55 ? 0.5 + 0.5 * Math.sin(t * 0.7 + s.x) : 1;
+              const a = (1 - progress) * twinkle;
               ctx.globalAlpha = a;
               ctx.fillStyle = s.color;
+              ctx.shadowColor = f.color;
+              ctx.shadowBlur = 6;
               ctx.beginPath();
               ctx.arc(s.x, s.y, s.r * (0.5 + 0.5 * a), 0, Math.PI * 2);
               ctx.fill();
             }
+            ctx.shadowBlur = 0;
             if (!alive) fireworks.splice(i, 1);
           }
         }

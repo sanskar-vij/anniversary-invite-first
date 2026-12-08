@@ -1,14 +1,14 @@
 import { motion } from "framer-motion";
 import hourglassVideo from "@/assets/hourglass.webm";
-import coverBg from "@/assets/scene/cover-bg.jpg";
-import coverBlossoms from "@/assets/scene/cover-blossoms.png";
-import coverDock from "@/assets/scene/cover-dock.png";
-import coverHourglass from "@/assets/scene/cover-hourglass.png";
-import coverLantern1 from "@/assets/scene/cover-lantern-1.png";
-import coverLantern2 from "@/assets/scene/cover-lantern-2.png";
-import coverLantern3 from "@/assets/scene/cover-lantern-3.png";
-import coverMoon from "@/assets/scene/cover-moon.png";
-import coverRosesCandles from "@/assets/scene/cover-roses-candles.png";
+import coverBg from "@/assets/scene/cover-bg.webp";
+import coverBlossoms from "@/assets/scene/cover-blossoms.webp";
+import coverDock from "@/assets/scene/cover-dock.webp";
+import coverHourglass from "@/assets/scene/cover-hourglass.webp";
+import coverLantern1 from "@/assets/scene/cover-lantern-1.webp";
+import coverLantern2 from "@/assets/scene/cover-lantern-2.webp";
+import coverLantern3 from "@/assets/scene/cover-lantern-3.webp";
+import coverMoon from "@/assets/scene/cover-moon.webp";
+import coverRosesCandles from "@/assets/scene/cover-roses-candles.webp";
 import { ChromaVideo } from "@/components/ChromaVideo";
 import FxCanvas from "@/components/FxCanvas";
 import { Glow, SceneFrame, Twinkle } from "@/components/Effects";
@@ -143,7 +143,7 @@ export default function CoverPage() {
       </RevealGroup>
 
       {/* ------- bottom invite line ------- */}
-      <RevealGroup delay={2.3} className="absolute right-[3%] bottom-[13.5%] z-10 w-[56%] text-center">
+      <RevealGroup delay={2.3} className="absolute right-[3%] bottom-[14.8%] z-10 w-[56%] text-center">
         <Reveal>
           <p className="font-serif text-[length:calc(4.3*var(--u))] leading-snug italic text-cream text-glow">
             {EVENT.coverInvite[0]}
@@ -158,7 +158,7 @@ export default function CoverPage() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 3.4, duration: 1 }}
-        className="absolute inset-x-0 bottom-[8.4%] z-10 flex items-center justify-center gap-1 font-serif text-[length:calc(3.6*var(--u))] tracking-wide text-gold-200/90 italic text-glow"
+        className="absolute inset-x-0 bottom-[9.8%] z-10 flex items-center justify-center gap-1 font-serif text-[length:calc(3.6*var(--u))] tracking-wide text-gold-200/90 italic text-glow"
       >
         <span>Swipe to open the invitation</span>
         <ChevronIcon className="animate-bounce-x h-[calc(3.8*var(--u))] w-[calc(3.8*var(--u))]" />
