@@ -1,10 +1,6 @@
 import type { ReactNode } from "react";
+import hangingLantern from "@/assets/scene/hanging-lantern.webp";
 import inviteBg from "@/assets/scene/invite-bg.webp";
-import inviteBottomFlowers from "@/assets/scene/invite-bottom-flowers.webp";
-import inviteChampagne from "@/assets/scene/invite-champagne.webp";
-import inviteLantern1 from "@/assets/scene/invite-lantern-1.webp";
-import inviteLantern2 from "@/assets/scene/invite-lantern-2.webp";
-import inviteTopFlowers from "@/assets/scene/invite-top-flowers.webp";
 import FxCanvas from "@/components/FxCanvas";
 import { Glow, SceneFrame, Twinkle } from "@/components/Effects";
 import { CalendarIcon, ClockIcon, HeartDivider, HeartIcon, PinIcon } from "@/components/Ornament";
@@ -41,42 +37,18 @@ export default function InvitePage() {
   return (
     <>
       <SceneFrame bgSrc={inviteBg}>
-        {/* champagne flutes */}
+        {/* clean swaying Moroccan lamps in upper-right starry sky (clear of mute button) */}
         <img
-          src={inviteChampagne}
+          src={hangingLantern}
           alt=""
           aria-hidden
-          className="absolute top-[57.3%] left-[3.61%] w-[40.7%]"
-        />
-
-        {/* top-right hanging lamps */}
-        <img
-          src={inviteLantern1}
-          alt=""
-          aria-hidden
-          className="animate-sway absolute top-0 left-[75.8%] w-[14.56%] origin-top [animation-duration:5.2s]"
+          className="animate-sway absolute -top-[2%] left-[72%] w-[11%] origin-top [animation-duration:5.2s]"
         />
         <img
-          src={inviteLantern2}
+          src={hangingLantern}
           alt=""
           aria-hidden
-          className="animate-sway absolute top-0 left-[87.46%] w-[12.54%] origin-top [animation-delay:1.1s] [animation-duration:5.9s]"
-        />
-
-        {/* top-left white roses & trailing blossoms */}
-        <img
-          src={inviteTopFlowers}
-          alt=""
-          aria-hidden
-          className="animate-breeze absolute top-0 left-0 w-[76.73%] origin-top-left"
-        />
-
-        {/* bottom-right roses & leaves */}
-        <img
-          src={inviteBottomFlowers}
-          alt=""
-          aria-hidden
-          className="animate-bob absolute top-[70.75%] left-[48.67%] w-[51.33%] origin-bottom-right"
+          className="animate-sway absolute -top-[6%] left-[81.5%] w-[10%] origin-top [animation-delay:1.1s] [animation-duration:5.9s]"
         />
       </SceneFrame>
 
@@ -85,8 +57,8 @@ export default function InvitePage() {
       <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_52%_36%_at_52%_33%,rgba(6,10,30,0.62)_0%,rgba(6,10,30,0.28)_58%,transparent_100%)]" />
 
       {/* lanterns, champagne bubbles & candle flicker */}
-      <Glow x="83%" y="12%" size="28cqw" color="rgba(255,190,90,0.75)" kind="flicker" duration={3.1} />
-      <Glow x="94%" y="20%" size="24cqw" color="rgba(255,190,90,0.75)" kind="flicker" duration={2.6} delay={0.8} />
+      <Glow x="77.5%" y="13%" size="24cqw" color="rgba(255,190,90,0.75)" kind="flicker" duration={3.1} />
+      <Glow x="86.5%" y="8%" size="20cqw" color="rgba(255,190,90,0.75)" kind="flicker" duration={2.6} delay={0.8} />
       <Glow x="3%" y="79%" size="18cqw" color="rgba(255,180,70,0.85)" kind="flicker" duration={2.2} delay={0.4} />
       <Glow x="16%" y="64%" size="30cqw" color="rgba(255,205,120,0.45)" duration={4.5} />
 
@@ -98,8 +70,8 @@ export default function InvitePage() {
       <Twinkle x="23%" y="65%" size={10} delay={1.4} duration={2.5} />
       <Twinkle x="88%" y="52%" size={11} delay={0.9} duration={2.7} />
 
-      {/* ------- opening line (clear of top-left blossoms & lanterns) ------- */}
-      <RevealGroup delay={0.25} className="absolute top-[11.8%] right-[18%] left-[30%] z-10 text-center">
+      {/* ------- opening line (clear of top-left blossoms & right lanterns) ------- */}
+      <RevealGroup delay={0.2} className="absolute top-[11.8%] right-[25%] left-[25%] z-10 text-center">
         <Reveal className="flex justify-center">
           <HeartIcon className="animate-heartbeat h-[calc(2.8*var(--u))] w-[calc(2.8*var(--u))] text-gold-300 drop-shadow-[0_0_6px_rgba(255,210,120,.9)]" />
         </Reveal>

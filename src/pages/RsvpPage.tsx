@@ -59,12 +59,12 @@ export default function RsvpPage({ onRsvp }: { onRsvp: () => void }) {
           </span>
         </Reveal>
         <Reveal className="mt-[calc(1.4*var(--u))] flex justify-center">
-          <HeartDivider width="68%" delay={1.7} />
+          <HeartDivider width="68%" delay={0.85} />
         </Reveal>
       </RevealGroup>
 
       {/* ------- footer (positioned in open dark lower-right patio) ------- */}
-      <RevealGroup delay={1.8} className="absolute right-[3%] bottom-[11.2%] left-[48%] z-10 text-center">
+      <RevealGroup delay={0.95} className="absolute right-[3%] bottom-[11.2%] left-[48%] z-10 text-center">
         <Reveal>
           <p className="font-serif text-[length:calc(3.4*var(--u))] leading-snug italic text-cream text-glow">
             {EVENT.rsvpOutro[0]}

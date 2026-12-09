@@ -1,10 +1,9 @@
 import { useState, type ReactNode } from "react";
 import filmVideo from "@/assets/film.webm";
+import hangingLantern from "@/assets/scene/hanging-lantern.webp";
 import journeyBg from "@/assets/scene/journey-bg.webp";
 import journeyCamera from "@/assets/scene/journey-camera.webp";
-import journeyCandlesRoses from "@/assets/scene/journey-candles-roses.webp";
 import journeyFilmstrip from "@/assets/scene/journey-filmstrip.webp";
-import journeyLantern from "@/assets/scene/journey-lantern.webp";
 import { ChromaVideo } from "@/components/ChromaVideo";
 import FxCanvas from "@/components/FxCanvas";
 import { Glow, SceneFrame, Twinkle } from "@/components/Effects";
@@ -55,47 +54,38 @@ export default function JourneyPage() {
           />
         )}
 
-        {/* animated spiraling memory filmstrip video replacing the static filmstrip image */}
+        {/* animated spiraling memory filmstrip video flowing behind the camera */}
         <ChromaVideo
           src={filmVideo}
           mode="green"
           onReady={() => setFilmReady(true)}
-          className="absolute top-[1.5%] -left-[4%] aspect-[9/16] w-[67%] [mask-image:linear-gradient(to_bottom,black_88%,transparent_99%)]"
+          className="absolute top-[1.5%] -left-[4%] aspect-[9/16] w-[67%] [mask-image:linear-gradient(to_bottom,black_82%,transparent_97%)]"
         />
 
-        {/* hanging lamp */}
+        {/* clean swaying hanging lamp (clear of title & top-right music button) */}
         <img
-          src={journeyLantern}
+          src={hangingLantern}
           alt=""
           aria-hidden
-          className="animate-sway absolute top-0 left-[77.36%] w-[22.64%] origin-top [animation-duration:5.5s]"
+          className="animate-sway absolute -top-[2%] left-[80%] w-[11%] origin-top [animation-duration:5.5s]"
         />
 
-        {/* vintage film camera */}
+        {/* vintage film camera seated cleanly on the velvet ledge */}
         <img
           src={journeyCamera}
           alt=""
           aria-hidden
-          className="absolute top-[61.48%] left-0 w-[40.06%]"
-        />
-
-        {/* foreground candles & white roses */}
-        <img
-          src={journeyCandlesRoses}
-          alt=""
-          aria-hidden
-          className="animate-bob absolute top-[75.24%] left-0 w-[80.98%] origin-bottom-left"
+          className="absolute top-[61.48%] left-0 w-[40.06%] drop-shadow-[0_12px_24px_rgba(0,0,0,0.8)]"
         />
       </SceneFrame>
 
       {/* readability gradients + localized dark sky/water scrims behind text */}
       <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(5,8,30,0.52)_100%)]" />
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-[1] w-[18%] bg-gradient-to-r from-navy-950/70 to-transparent" />
       <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_55%_28%_at_72%_83%,rgba(5,8,28,0.82)_0%,rgba(5,8,28,0.44)_58%,transparent_100%)]" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[34%] bg-gradient-to-t from-navy-950/78 via-navy-950/32 to-transparent" />
 
       {/* lantern, candles & film-strip glow */}
-      <Glow x="91%" y="11%" size="34cqw" color="rgba(255,195,95,0.75)" kind="flicker" duration={3.2} />
+      <Glow x="85.5%" y="12%" size="26cqw" color="rgba(255,195,95,0.75)" kind="flicker" duration={3.2} />
       <Glow x="41%" y="83%" size="15cqw" color="rgba(255,180,70,0.85)" kind="flicker" duration={2.3} />
       <Glow x="52%" y="86%" size="13cqw" color="rgba(255,180,70,0.85)" kind="flicker" duration={2.7} delay={0.6} />
       <Glow x="14%" y="9%" size="28cqw" color="rgba(255,170,90,0.45)" duration={4.2} />
@@ -120,44 +110,44 @@ export default function JourneyPage() {
       <Twinkle x="78%" y="45%" size={8} delay={2.4} duration={3.1} />
 
       {/* ------- title (centered in open sky between filmstrip and lantern) ------- */}
-      <RevealGroup className="absolute top-[4%] right-[17%] left-[24%] z-10 text-center">
+      <RevealGroup className="absolute top-[4.5%] right-[19%] left-[32%] z-10 text-center">
         <Reveal variant={zoomIn}>
-          <h1 className="gold-text font-script text-[length:calc(14.5*var(--u))] leading-[1.15] whitespace-nowrap">
+          <h1 className="gold-text font-script text-[length:calc(11*var(--u))] leading-[1.15] whitespace-nowrap">
             Our Journey
           </h1>
         </Reveal>
-        <Reveal className="-mt-[calc(1.5*var(--u))] flex justify-center">
-          <HeartDivider width="72%" delay={1.1} />
+        <Reveal className="-mt-[calc(1.2*var(--u))] flex justify-center">
+          <HeartDivider width="68%" delay={0.6} />
         </Reveal>
       </RevealGroup>
 
       {/* ------- three promises ------- */}
       <RevealGroup
-        delay={1.3}
-        stagger={0.3}
-        className="absolute top-[25%] right-[2%] left-[46%] z-10 flex flex-col gap-[calc(5.8*var(--u))]"
+        delay={0.6}
+        stagger={0.18}
+        className="absolute top-[23.5%] right-[3%] left-[47%] z-10 flex flex-col gap-[calc(4.6*var(--u))]"
       >
         {EVENT.journey.map((item, i) => (
           <Reveal key={item.line1} variant={slideLeft}>
-            <Feature icon={icons[i]} line1={item.line1} line2={item.line2} delay={i * 0.7} />
+            <Feature icon={icons[i]} line1={item.line1} line2={item.line2} delay={i * 0.45} />
           </Reveal>
         ))}
       </RevealGroup>
 
-      {/* ------- closing line (clear of candles on the bottom-left) ------- */}
-      <RevealGroup delay={2.5} className="absolute right-[2%] bottom-[12%] left-[39%] z-10 text-center">
+      {/* ------- closing line (positioned over open calm lake, clear of candles & palace) ------- */}
+      <RevealGroup delay={1.35} className="absolute top-[63%] right-[3%] left-[47%] z-10 text-center">
         <Reveal variant={zoomIn}>
-          <span className="gold-text font-script text-[length:calc(7.8*var(--u))] leading-[1.1] whitespace-nowrap">
+          <span className="gold-text font-script text-[length:calc(7.2*var(--u))] leading-[1.1] whitespace-nowrap">
             Let's Celebrate
           </span>
         </Reveal>
-        <Reveal variant={zoomIn} className="-mt-[calc(2*var(--u))]">
-          <span className="gold-text font-script text-[length:calc(7.1*var(--u))] leading-[1.1] whitespace-nowrap">
+        <Reveal variant={zoomIn} className="-mt-[calc(1.6*var(--u))]">
+          <span className="gold-text font-script text-[length:calc(6.5*var(--u))] leading-[1.1] whitespace-nowrap">
             Our First Anniversary !
           </span>
         </Reveal>
-        <Reveal className="-mt-[calc(0.8*var(--u))] flex justify-center">
-          <HeartDivider width="68%" delay={3.4} />
+        <Reveal className="-mt-[calc(0.6*var(--u))] flex justify-center">
+          <HeartDivider width="66%" delay={1.9} />
         </Reveal>
       </RevealGroup>
     </>

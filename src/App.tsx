@@ -111,11 +111,11 @@ export default function App() {
         <MusicPlayer />
         <Nav index={index} onGo={go} />
         <RsvpModal open={rsvpOpen} onClose={() => setRsvpOpen(false)} />
-      </div>
 
-      {!introDone && (
-        <ReelIntro onUnfold={() => setRevealed(true)} onDone={() => setIntroDone(true)} />
-      )}
+        {!introDone && (
+          <ReelIntro onUnfold={() => setRevealed(true)} onDone={() => setIntroDone(true)} />
+        )}
+      </div>
     </div>
   );
 }
