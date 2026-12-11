@@ -20,18 +20,18 @@ interface FeatureProps {
 
 function Feature({ icon, line1, line2, delay }: FeatureProps) {
   return (
-    <div className="flex items-center gap-[calc(2.8*var(--u))]">
+    <div className="flex items-center gap-[calc(2.2*var(--u))]">
       <div
-        className="animate-float relative shrink-0 text-gold-300 drop-shadow-[0_0_8px_rgba(255,210,120,.75)] [&>svg]:h-[calc(9.2*var(--u))] [&>svg]:w-[calc(9.2*var(--u))]"
+        className="animate-float relative shrink-0 text-gold-300 drop-shadow-[0_0_8px_rgba(255,210,120,.75)] [&>svg]:h-[calc(8.4*var(--u))] [&>svg]:w-[calc(8.4*var(--u))]"
         style={{ animationDelay: `${delay}s` }}
       >
         {icon}
         <Twinkle x="8%" y="10%" size={9} delay={delay + 0.4} duration={2.6} />
         <Twinkle x="96%" y="88%" size={7} delay={delay + 1.5} duration={3} />
       </div>
-      <div className="font-serif leading-[1.12] whitespace-nowrap text-cream text-glow">
-        <div className="text-[length:calc(5.4*var(--u))] font-medium">{line1}</div>
-        <div className="text-[length:calc(4.15*var(--u))]">{line2}</div>
+      <div className="font-serif leading-[1.15] whitespace-nowrap text-cream text-glow">
+        <div className="text-[length:calc(5*var(--u))] font-semibold">{line1}</div>
+        <div className="text-[length:calc(3.65*var(--u))] font-medium text-gold-100">{line2}</div>
       </div>
     </div>
   );
@@ -80,9 +80,10 @@ export default function JourneyPage() {
       </SceneFrame>
 
       {/* readability gradients + localized dark sky/water scrims behind text */}
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(5,8,30,0.52)_100%)]" />
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_55%_28%_at_72%_83%,rgba(5,8,28,0.82)_0%,rgba(5,8,28,0.44)_58%,transparent_100%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[34%] bg-gradient-to-t from-navy-950/78 via-navy-950/32 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(5,8,30,0.54)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_62%_50%_at_70%_35%,rgba(4,7,24,0.72)_0%,rgba(4,7,24,0.34)_60%,transparent_100%)]" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_56%_30%_at_72%_82%,rgba(4,7,24,0.88)_0%,rgba(4,7,24,0.48)_58%,transparent_100%)]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[36%] bg-gradient-to-t from-navy-950/84 via-navy-950/36 to-transparent" />
 
       {/* lantern, candles & film-strip glow */}
       <Glow x="85.5%" y="12%" size="26cqw" color="rgba(255,195,95,0.75)" kind="flicker" duration={3.2} />
@@ -112,11 +113,11 @@ export default function JourneyPage() {
       {/* ------- title (centered in open sky between filmstrip and lantern) ------- */}
       <RevealGroup className="absolute top-[4.5%] right-[19%] left-[32%] z-10 text-center">
         <Reveal variant={zoomIn}>
-          <h1 className="gold-text font-script text-[length:calc(11*var(--u))] leading-[1.15] whitespace-nowrap">
+          <h1 className="gold-text font-script text-[length:calc(8.6*var(--u))] leading-[1.15] whitespace-nowrap">
             Our Journey
           </h1>
         </Reveal>
-        <Reveal className="-mt-[calc(1.2*var(--u))] flex justify-center">
+        <Reveal className="-mt-[calc(1*var(--u))] flex justify-center">
           <HeartDivider width="68%" delay={0.6} />
         </Reveal>
       </RevealGroup>
@@ -137,16 +138,16 @@ export default function JourneyPage() {
       {/* ------- closing line (positioned over open calm lake, clear of candles & palace) ------- */}
       <RevealGroup delay={1.35} className="absolute top-[63%] right-[3%] left-[47%] z-10 text-center">
         <Reveal variant={zoomIn}>
-          <span className="gold-text font-script text-[length:calc(7.2*var(--u))] leading-[1.1] whitespace-nowrap">
+          <span className="gold-text font-script text-[length:calc(5.8*var(--u))] leading-[1.12] whitespace-nowrap">
             Let's Celebrate
           </span>
         </Reveal>
-        <Reveal variant={zoomIn} className="-mt-[calc(1.6*var(--u))]">
-          <span className="gold-text font-script text-[length:calc(6.5*var(--u))] leading-[1.1] whitespace-nowrap">
+        <Reveal variant={zoomIn} className="-mt-[calc(0.6*var(--u))]">
+          <span className="gold-text font-script text-[length:calc(4.6*var(--u))] leading-[1.12] whitespace-nowrap">
             Our First Anniversary !
           </span>
         </Reveal>
-        <Reveal className="-mt-[calc(0.6*var(--u))] flex justify-center">
+        <Reveal className="-mt-[calc(0.4*var(--u))] flex justify-center">
           <HeartDivider width="66%" delay={1.9} />
         </Reveal>
       </RevealGroup>

@@ -30,10 +30,11 @@ export default function CoverPage() {
         />
       </SceneFrame>
 
-      {/* readability gradients + right-side sky/palace scrim for crisp text contrast */}
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(5,8,30,0.55)_100%)]" />
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_62%_48%_at_76%_44%,rgba(5,8,28,0.62)_0%,rgba(5,8,28,0.28)_56%,transparent_100%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[30%] bg-gradient-to-t from-navy-950/85 via-navy-950/35 to-transparent" />
+      {/* readability gradients + right-side sky/palace & lower-right scrims for crisp text contrast */}
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(5,8,30,0.58)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_64%_50%_at_72%_43%,rgba(4,7,24,0.72)_0%,rgba(4,7,24,0.38)_58%,transparent_100%)]" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_62%_30%_at_70%_79%,rgba(4,7,24,0.78)_0%,rgba(4,7,24,0.38)_60%,transparent_100%)]" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[34%] bg-gradient-to-t from-navy-950/90 via-navy-950/45 to-transparent" />
 
       {/* light sources that breathe & flicker */}
       <Glow x="49.8%" y="14.2%" size="58cqw" color="rgba(255,218,140,0.45)" duration={6.5} />
@@ -63,7 +64,7 @@ export default function CoverPage() {
       {/* ------- title block (clear of moon & palace glow) ------- */}
       <RevealGroup className="absolute top-[25%] right-[2%] z-10 w-[57%] text-center">
         <Reveal>
-          <p className="font-caps text-[length:calc(2.95*var(--u))] leading-[1.7] tracking-[0.2em] text-cream text-glow">
+          <p className="font-caps text-[length:calc(3.1*var(--u))] font-semibold leading-[1.65] tracking-[0.2em] text-cream text-glow">
             {EVENT.tagline.map((line) => (
               <span key={line} className="block">
                 {line}
@@ -74,21 +75,21 @@ export default function CoverPage() {
         <Reveal className="mt-[calc(1.6*var(--u))] flex justify-center">
           <HeartIcon className="animate-heartbeat h-[calc(3.3*var(--u))] w-[calc(3.3*var(--u))] text-gold-300 drop-shadow-[0_0_6px_rgba(255,210,120,.9)]" />
         </Reveal>
-        <Reveal variant={zoomIn} className="mt-[calc(0.8*var(--u))] -translate-x-[12%]">
-          <span className="gold-text font-script text-[length:calc(13.8*var(--u))] leading-[1.05] whitespace-nowrap">
+        <Reveal variant={zoomIn} className="mt-[calc(0.8*var(--u))] -translate-x-[4%]">
+          <span className="gold-text font-script text-[length:calc(10.8*var(--u))] leading-[1.08] whitespace-nowrap">
             {EVENT.titleScript[0]}
           </span>
         </Reveal>
-        <Reveal variant={zoomIn} className="-mt-[calc(4.2*var(--u))] translate-x-[2%]">
-          <span className="gold-text font-script text-[length:calc(13.8*var(--u))] leading-[1.05] whitespace-nowrap">
+        <Reveal variant={zoomIn} className="-mt-[calc(2*var(--u))] translate-x-0">
+          <span className="gold-text font-script text-[length:calc(9.4*var(--u))] leading-[1.08] whitespace-nowrap">
             {EVENT.titleScript[1]}
           </span>
         </Reveal>
-        <Reveal className="-mt-[calc(1*var(--u))] flex justify-center">
-          <HeartIcon className="animate-heartbeat h-[calc(3.3*var(--u))] w-[calc(3.3*var(--u))] text-gold-300 drop-shadow-[0_0_6px_rgba(255,210,120,.9)]" />
+        <Reveal className="-mt-[calc(0.2*var(--u))] flex justify-center">
+          <HeartIcon className="animate-heartbeat h-[calc(3.1*var(--u))] w-[calc(3.1*var(--u))] text-gold-300 drop-shadow-[0_0_6px_rgba(255,210,120,.9)]" />
         </Reveal>
         <Reveal>
-          <span className="font-serif text-[length:calc(8.6*var(--u))] leading-tight tracking-[0.04em] text-cream text-glow">
+          <span className="font-serif text-[length:calc(7.2*var(--u))] font-semibold leading-tight tracking-[0.04em] text-cream text-glow">
             {EVENT.titleSerif}
           </span>
         </Reveal>
@@ -98,9 +99,9 @@ export default function CoverPage() {
       </RevealGroup>
 
       {/* ------- bottom invite line ------- */}
-      <RevealGroup delay={2.3} className="absolute right-[3%] bottom-[14.8%] z-10 w-[56%] text-center">
+      <RevealGroup delay={2.3} className="absolute right-[3%] bottom-[16.2%] z-10 w-[56%] text-center">
         <Reveal>
-          <p className="font-serif text-[length:calc(4.3*var(--u))] leading-snug italic text-cream text-glow">
+          <p className="font-serif text-[length:calc(4.1*var(--u))] font-medium leading-snug italic text-cream text-glow">
             {EVENT.coverInvite[0]}
             <br />
             {EVENT.coverInvite[1]}
@@ -113,7 +114,7 @@ export default function CoverPage() {
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 3.4, duration: 1 }}
-        className="absolute inset-x-0 bottom-[9.8%] z-10 flex items-center justify-center gap-1 font-serif text-[length:calc(3.6*var(--u))] tracking-wide text-gold-200/90 italic text-glow"
+        className="absolute inset-x-0 bottom-[11.2%] z-10 flex items-center justify-center gap-1 font-serif text-[length:calc(3.55*var(--u))] font-medium tracking-wide text-gold-100 italic text-glow"
       >
         <span>Swipe to open the invitation</span>
         <ChevronIcon className="animate-bounce-x h-[calc(3.8*var(--u))] w-[calc(3.8*var(--u))]" />

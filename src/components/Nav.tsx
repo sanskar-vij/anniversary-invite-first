@@ -1,4 +1,5 @@
 import { ChevronIcon } from "@/components/Ornament";
+import { StudioCredit } from "@/components/StudioCredit";
 import { PAGES } from "@/data/event";
 import { cn } from "@/utils/cn";
 
@@ -11,7 +12,7 @@ export function Nav({ index, onGo }: NavProps) {
   return (
     <nav
       aria-label="Invitation pages"
-      className="absolute inset-x-0 bottom-0 z-30 flex flex-col items-center gap-1 pt-1 pb-[max(env(safe-area-inset-bottom),0.45rem)]"
+      className="absolute inset-x-0 bottom-0 z-30 flex flex-col items-center gap-[calc(0.9*var(--u))] pt-0.5 pb-[max(env(safe-area-inset-bottom),0.35rem)]"
     >
       <div className="flex items-center justify-center gap-4">
         <button
@@ -53,19 +54,7 @@ export function Nav({ index, onGo }: NavProps) {
         </button>
       </div>
 
-      <p className="font-serif text-[length:calc(2.65*var(--u))] tracking-[0.14em] text-gold-200/65 text-shadow-soft">
-        Design by{" "}
-        <a
-          href="https://patrikastudio.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          onPointerDown={(e) => e.stopPropagation()}
-          onPointerUp={(e) => e.stopPropagation()}
-          className="text-gold-200/90 underline decoration-gold-300/45 underline-offset-2 transition hover:text-gold-100 hover:decoration-gold-200"
-        >
-          Patrika Studio
-        </a>
-      </p>
+      {index === PAGES.length - 1 && <StudioCredit />}
     </nav>
   );
 }

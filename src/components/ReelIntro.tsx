@@ -1,11 +1,9 @@
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import entryBg from "@/assets/scene/entry-bg.webp";
-import entryFilm from "@/assets/scene/entry-film.webp";
-import hangingLantern from "@/assets/scene/hanging-lantern.webp";
+import entryDesignBg from "@/assets/scene/entry-design-bg.jpg";
+import { Glow, Twinkle } from "@/components/Effects";
 import FxCanvas from "@/components/FxCanvas";
-import { Glow, SceneFrame, Twinkle } from "@/components/Effects";
-import { HeartDivider } from "@/components/Ornament";
+import { EVENT } from "@/data/event";
 
 interface ReelIntroProps {
   onUnfold?: () => void;
@@ -29,34 +27,33 @@ uniform float u_roll;
 varying vec2 v_uv;
 
 void main() {
-  // Continuous helical wave so the 35mm spiral breathes & ripples smoothly like film.webm
-  float wave1 = sin(v_uv.y * 10.5 - u_time * 1.9);
-  float wave2 = cos(v_uv.y * 6.0 - u_time * 1.25);
-  float rollFactor = 1.0 + u_roll * 2.8;
+  vec2 uv = v_uv;
 
-  float dx = (wave1 * 0.020 + wave2 * 0.010) * rollFactor;
-  float dy = sin(v_uv.y * 8.0 - u_time * 2.15) * (0.008 + u_roll * 0.018);
+  // 1. Real liquid water ripple distortion on the bottom lake & candle reflection zone (uv.y < 0.16)
+  float waterMask = smoothstep(0.16, 0.04, uv.y);
+  float rippleDist = length((uv - vec2(0.54, 0.075)) * vec2(1.0, 2.2));
+  float ringWave = sin(rippleDist * 48.0 - u_time * 3.2) * exp(-rippleDist * 5.0);
+  float lakeShimmer = sin(uv.y * 95.0 + u_time * 2.4 + sin(uv.x * 18.0 - u_time * 1.1)) * 0.0028;
+  uv.x += (lakeShimmer + ringWave * 0.0035) * waterMask;
+  uv.y += ringWave * 0.0018 * waterMask;
 
-  // Sample inside 86% horizontal & 94% vertical inner box so waves never clip at canvas borders
-  vec2 uv = vec2((v_uv.x - 0.5) / 0.86 + 0.5 + dx, (v_uv.y - 0.5) / 0.94 + 0.5 + dy);
-  if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) {
-    gl_FragColor = vec4(0.0);
-    return;
-  }
-
-  vec4 tex = texture2D(u_tex, uv);
-
-  // Two golden projector shimmer waves traveling continuously up the spiral coils
-  float bandA = exp(-pow(fract(uv.y * 0.72 - u_time * 0.36) * 3.0 - 1.4, 2.0) * 3.2);
-  float bandB = exp(-pow(fract(uv.y * 0.72 - u_time * 0.36 + 0.5) * 3.0 - 1.4, 2.0) * 4.2);
-  float shimmer = bandA * 0.36 + bandB * 0.22 + u_roll * 0.25;
-
-  // Keep sunset silhouettes deep dark while making gold borders & warm sunset highlights glow
+  vec4 tex = texture2D(u_tex, clamp(uv, 0.0, 1.0));
   float lum = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
-  vec3 goldBloom = vec3(1.0, 0.82, 0.42) * shimmer * smoothstep(0.16, 0.82, lum);
-  vec3 rgb = tex.rgb + goldBloom * tex.a;
 
-  gl_FragColor = vec4(rgb * tex.a, tex.a);
+  // 2. Travelling warm projector light shimmer across the 3D golden film reel & curving 35mm filmstrip
+  float stripZone = smoothstep(0.46, 0.24, uv.x) * smoothstep(0.20, 0.34, uv.y);
+  float stripWaveA = exp(-pow(fract(uv.y * 1.15 - u_time * 0.28) * 3.0 - 1.4, 2.0) * 3.6);
+  float stripWaveB = exp(-pow(fract(uv.y * 1.15 - u_time * 0.28 + 0.5) * 3.0 - 1.4, 2.0) * 4.2);
+  float reelGlow = (stripWaveA * 0.26 + stripWaveB * 0.16 + u_roll * 0.35) * stripZone * smoothstep(0.22, 0.85, lum);
+
+  // 3. Soft pulsing gold bloom on the water ripples, marquee bulbs, stardust flares & candle reflections
+  float lightPulse = 0.5 + 0.5 * sin(u_time * 2.2 + uv.x * 7.0 + uv.y * 4.0);
+  float highlightBloom = smoothstep(0.72, 0.98, lum) * (0.14 + 0.12 * lightPulse + u_roll * 0.4);
+
+  vec3 goldTint = vec3(1.0, 0.84, 0.45);
+  vec3 rgb = tex.rgb + goldTint * (reelGlow + highlightBloom);
+
+  gl_FragColor = vec4(rgb, 1.0);
 }
 `;
 
@@ -72,8 +69,8 @@ function compileShader(gl: WebGLRenderingContext, type: number, source: string) 
   return shader;
 }
 
-/** WebGL undulating & shimmering renderer that brings entry-film.webp to life like film.webm. */
-function LivingFilmCanvas({ rolling, className }: { rolling: boolean; className?: string }) {
+/** WebGL renderer that animates the real pixels of the water ripples, 3D golden film reel, filmstrip & marquee glow. */
+function LivingEntryBackdrop({ rolling }: { rolling: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rollingRef = useRef(rolling);
   rollingRef.current = rolling;
@@ -82,7 +79,7 @@ function LivingFilmCanvas({ rolling, className }: { rolling: boolean; className?
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const gl = canvas.getContext("webgl", { alpha: true, premultipliedAlpha: true, antialias: true });
+    const gl = canvas.getContext("webgl", { alpha: false, antialias: true });
     if (!gl) return;
 
     const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC);
@@ -126,9 +123,8 @@ function LivingFilmCanvas({ rolling, className }: { rolling: boolean; className?
     const img = new Image();
     img.onload = () => {
       if (cancelled) return;
-      // Add extra horizontal/vertical padding in canvas backing size matching 0.86 / 0.94 inner box
-      canvas.width = Math.round(img.naturalWidth / 0.86);
-      canvas.height = Math.round(img.naturalHeight / 0.94);
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
@@ -136,15 +132,13 @@ function LivingFilmCanvas({ rolling, className }: { rolling: boolean; className?
       loaded = true;
       setReady(true);
     };
-    img.src = entryFilm;
+    img.src = entryDesignBg;
 
     const tick = (now: number) => {
       if (cancelled) return;
       if (loaded) {
         const targetRoll = rollingRef.current ? 1 : 0;
         rollVal += (targetRoll - rollVal) * 0.08;
-        gl.clearColor(0, 0, 0, 0);
-        gl.clear(gl.COLOR_BUFFER_BIT);
         gl.uniform1f(uTime, (now - start) / 1000);
         gl.uniform1f(uRoll, rollVal);
         gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
@@ -165,27 +159,28 @@ function LivingFilmCanvas({ rolling, className }: { rolling: boolean; className?
   }, []);
 
   return (
-    <div className={className}>
+    <>
       {!ready && (
         <img
-          src={entryFilm}
+          src={entryDesignBg}
           alt=""
           aria-hidden
-          className="h-full w-auto scale-[0.94] drop-shadow-[0_14px_38px_rgba(0,0,0,0.85)]"
+          className="absolute inset-0 h-full w-full object-cover object-center"
         />
       )}
       <canvas
         ref={canvasRef}
         aria-hidden
-        className={`h-full w-auto drop-shadow-[0_14px_38px_rgba(0,0,0,0.85)] ${!ready ? "hidden" : ""}`}
+        className={`absolute inset-0 h-full w-full object-cover object-center ${!ready ? "hidden" : ""}`}
       />
-    </div>
+    </>
   );
 }
 
-/** Mobile-stage entry page where the spiraling 35mm film reel moves continuously and rolls out on tap to reveal the website in place. */
+/** Photorealistic Tap-to-Entry page with WebGL water ripples, shimmering 3D golden film reel, and real drifting petals. */
 export function ReelIntro({ onUnfold, onDone }: ReelIntroProps) {
   const [phase, setPhase] = useState<"idle" | "rolling">("idle");
+  const [hovered, setHovered] = useState(false);
   const timersRef = useRef<number[]>([]);
 
   useEffect(() => {
@@ -206,7 +201,7 @@ export function ReelIntro({ onUnfold, onDone }: ReelIntroProps) {
     }
 
     setPhase("rolling");
-    timersRef.current.push(window.setTimeout(onDone, 1380));
+    timersRef.current.push(window.setTimeout(onDone, 1220));
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
@@ -225,109 +220,117 @@ export function ReelIntro({ onUnfold, onDone }: ReelIntroProps) {
       aria-label="Tap to enter the invitation"
       onClick={triggerOpen}
       onKeyDown={onKeyDown}
-      initial={{ opacity: 1 }}
-      animate={rolling ? { opacity: 0 } : { opacity: 1 }}
-      transition={rolling ? { delay: 0.48, duration: 0.85, ease: "easeInOut" } : { duration: 0.2 }}
-      className="absolute inset-0 z-50 cursor-pointer overflow-hidden bg-[#05081a] outline-none select-none [perspective:1100px]"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      initial={{ opacity: 1, scale: 1 }}
+      animate={rolling ? { opacity: 0, scale: 1.035 } : { opacity: 1, scale: 1 }}
+      transition={rolling ? { delay: 0.12, duration: 1.05, ease: [0.22, 1, 0.36, 1] } : { duration: 0.25 }}
+      className="group absolute inset-0 z-50 cursor-pointer overflow-hidden bg-[#040718] outline-none select-none will-change-[transform,opacity]"
     >
-      {/* Luxury illustrated midnight rose & lake backdrop (stationary fade-out on open) */}
-      <SceneFrame bgSrc={entryBg}>
-        <img
-          src={hangingLantern}
-          alt=""
-          aria-hidden
-          className="animate-sway absolute top-[5.5%] left-[74%] w-[9.5%] origin-top opacity-95 [animation-duration:5.4s]"
-        />
-      </SceneFrame>
+      {/* Locked 941:1672 scene frame so typography aligns pixel-for-pixel with the photorealistic ornaments */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden bg-navy-900">
+        <div className="animate-kenburns absolute inset-0 will-change-transform">
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+            style={{
+              width: "max(100cqw, calc(100cqh * 941 / 1672))",
+              height: "max(100cqh, calc(100cqw * 1672 / 941))",
+            }}
+          >
+            <LivingEntryBackdrop rolling={rolling} />
 
-      {/* Soft vignette + bottom lake scrim for crisp typography */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_54%,rgba(4,7,22,0.48)_100%)]"
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_62%_26%_at_50%_84%,rgba(4,7,22,0.8)_0%,rgba(4,7,22,0.42)_58%,transparent_100%)]"
-      />
-
-      {/* Ambient warm glows behind the lantern & spiral reel coils */}
-      <Glow x="78.8%" y="19%" size="22cqw" color="rgba(255,190,90,0.75)" kind="flicker" duration={3.1} />
-      <Glow x="50%" y="20%" size="44cqw" color="rgba(255,185,95,0.34)" duration={4.5} />
-      <Glow x="50%" y="40%" size="48cqw" color="rgba(255,165,80,0.36)" duration={5.2} delay={0.8} />
-      <Glow x="50%" y="58%" size="44cqw" color="rgba(255,175,90,0.28)" duration={4.8} delay={1.5} />
-
-      <FxCanvas layers={["stars", "sparkles"]} density={1.25} />
-
-      {/* Moving, shimmering 35mm spiral reel centered in the starry corridor; rolls out upward on tap */}
-      <motion.div
-        style={{ transformOrigin: "50% 34%" }}
-        animate={
-          rolling
-            ? {
-                rotate: [0, -8, 10],
-                scale: [1, 1.12, 0.72],
-                y: ["0%", "-8%", "-82%"],
-                opacity: [1, 0.95, 0],
+            {/* Subtle rotating warm projector light sheen aligned onto the 3D golden film reel */}
+            <motion.div
+              aria-hidden
+              animate={{ rotate: rolling ? 720 : 360 }}
+              transition={
+                rolling
+                  ? { duration: 1.1, ease: "easeIn" }
+                  : { duration: 12, repeat: Infinity, ease: "linear" }
               }
-            : {
-                y: ["0%", "-1.5%", "0%"],
-                rotate: [0, 1.3, 0, -1.3, 0],
+              className="pointer-events-none absolute top-[29.4%] left-[19.5%] h-[18%] w-[32%] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-55 mix-blend-screen"
+              style={{
+                background:
+                  "conic-gradient(from 0deg, transparent 0deg, rgba(255,240,185,0.45) 32deg, transparent 68deg, transparent 180deg, rgba(255,220,140,0.35) 212deg, transparent 250deg)",
+              }}
+            />
+
+            {/* Hero title aligned cleanly between the 3D gold intertwined hearts (31%) and heart divider (61%) */}
+            <motion.div
+              initial={{ opacity: 0, y: 10 }}
+              animate={rolling ? { opacity: 0, scale: 1.06, y: -12 } : { opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: rolling ? 0.45 : 0.85, ease: [0.22, 1, 0.36, 1] }}
+              className="pointer-events-none absolute inset-0 z-20"
+            >
+              <h1 className="m-0 p-0 leading-none">
+                <span className="gold-text absolute top-[31.8%] left-[60.5%] -translate-x-1/2 font-calligraphy text-[length:calc(11.4*var(--u))] leading-[1.02] whitespace-nowrap">
+                  {EVENT.titleScript[0]}
+                </span>
+                <span className="gold-text absolute top-[40.2%] left-[58.5%] -translate-x-1/2 font-calligraphy text-[length:calc(11.2*var(--u))] leading-[1.06] whitespace-nowrap">
+                  {EVENT.titleScript[1]}
+                </span>
+              </h1>
+              <p className="absolute top-[51.4%] left-[60.5%] -translate-x-1/2 font-display text-[length:calc(7.4*var(--u))] font-semibold tracking-[0.03em] whitespace-nowrap text-gold-100 text-glow">
+                {EVENT.titleSerif}
+              </p>
+            </motion.div>
+
+            {/* "Tap to Enter" centered optically inside the glowing scalloped marquee plaque (inner y=76.56..85.19, x=25.13..83.33) */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={
+                rolling
+                  ? { opacity: 0, scale: 1.12 }
+                  : { opacity: 1, scale: hovered ? 1.05 : 1 }
               }
-        }
-        transition={
-          rolling
-            ? { duration: 1.05, ease: [0.45, 0, 0.2, 1], times: [0, 0.35, 1] }
-            : { duration: 5.5, ease: "easeInOut", repeat: Infinity }
-        }
-        className="pointer-events-none absolute inset-x-0 top-[calc(11*var(--u))] z-10 flex justify-center"
-      >
-        <LivingFilmCanvas
-          rolling={rolling}
-          className="flex h-[calc(100*var(--u))] justify-center translate-x-[4%]"
-        />
-      </motion.div>
-
-      {/* Soft golden aura bloom as the reel rolls out */}
-      <motion.div
-        aria-hidden
-        initial={{ opacity: 0, scale: 0.4 }}
-        animate={rolling ? { opacity: [0, 0.75, 0], scale: [0.4, 1.4, 2.2] } : { opacity: 0, scale: 0.4 }}
-        transition={{ duration: 0.95, ease: "easeOut" }}
-        className="pointer-events-none absolute top-[35%] left-1/2 z-10 h-[calc(70*var(--u))] w-[calc(70*var(--u))] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,220,130,0.65)_0%,rgba(243,210,122,0.18)_48%,transparent_72%)] blur-xl"
-      />
-
-      {/* Sparkling glints along the roses and reel spiral */}
-      <motion.div animate={rolling ? { opacity: 0 } : { opacity: 1 }} transition={{ duration: 0.25 }}>
-        <Twinkle x="14%" y="12%" size={11} delay={0.3} />
-        <Twinkle x="57%" y="16%" size={12} delay={0.2} />
-        <Twinkle x="37%" y="28%" size={11} delay={0.9} duration={2.6} />
-        <Twinkle x="62%" y="40%" size={13} delay={0.5} duration={2.9} />
-        <Twinkle x="36%" y="52%" size={10} delay={1.3} duration={2.4} />
-        <Twinkle x="88%" y="88%" size={11} delay={1.1} duration={3} />
-      </motion.div>
-
-      {/* Invitation title & ornate double-rimmed Tap-to-Open crest centered over the dark lake */}
-      <motion.div
-        animate={rolling ? { opacity: 0, scale: 0.96 } : { opacity: 1, scale: 1 }}
-        transition={{ duration: 0.3, ease: "easeOut" }}
-        className="pointer-events-none absolute inset-x-0 bottom-[calc(7*var(--u))] z-20 flex flex-col items-center px-[calc(6*var(--u))] text-center"
-      >
-        <p className="font-caps text-[length:calc(2.9*var(--u))] tracking-[0.34em] text-gold-200/95 uppercase text-glow">
-          Rolling Our Story
-        </p>
-        <h1 className="gold-text mt-[calc(0.4*var(--u))] font-script text-[length:calc(11.8*var(--u))] leading-[1.12] whitespace-nowrap">
-          First Anniversary
-        </h1>
-        <div className="-mt-[calc(0.8*var(--u))] flex w-full justify-center">
-          <HeartDivider width="calc(46*var(--u))" delay={0} />
+              transition={{ duration: rolling ? 0.35 : 0.35, ease: "easeOut" }}
+              className="absolute top-[80.7%] left-[54.2%] z-20 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center"
+            >
+              <span className="gold-text font-calligraphy text-[length:calc(5.8*var(--u))] leading-[1.1] whitespace-nowrap">
+                Tap to Enter
+              </span>
+            </motion.div>
+          </div>
         </div>
+      </div>
 
-        <span className="animate-ring mt-[calc(3.8*var(--u))] inline-flex items-center justify-center rounded-full border border-gold-300/85 bg-navy-950/82 p-[3px] shadow-[0_10px_30px_rgba(0,0,0,0.78)] backdrop-blur-md">
-          <span className="inline-flex items-center gap-[calc(2*var(--u))] rounded-full border border-gold-400/40 px-[calc(6.8*var(--u))] py-[calc(2*var(--u))] font-caps text-[length:calc(3.1*var(--u))] tracking-[0.26em] text-gold-200 uppercase">
-            Tap to Open
-          </span>
-        </span>
+      {/* Subtle readability vignette */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(4,7,22,0.42)_100%)]"
+      />
+
+      {/* Real-light atmospheric glows aligned onto marquee bulbs, reel flares, water ripples & candles */}
+      <Glow x="17%" y="14.5%" size="20cqw" color="rgba(255,205,110,0.72)" kind="flicker" duration={2.8} />
+      <Glow x="19.5%" y="29.4%" size="32cqw" color="rgba(255,195,95,0.42)" duration={4.2} />
+      <Glow x="88.5%" y="26.2%" size="22cqw" color="rgba(255,220,130,0.65)" kind="flicker" duration={2.5} />
+      <Glow x="54.2%" y="76.6%" size="22cqw" color="rgba(255,220,130,0.7)" kind="flicker" duration={2.4} />
+      <Glow x="25.1%" y="80.9%" size="14cqw" color="rgba(255,205,110,0.55)" kind="flicker" duration={2.9} delay={0.4} />
+      <Glow x="83.3%" y="80.9%" size="14cqw" color="rgba(255,205,110,0.55)" kind="flicker" duration={2.7} delay={0.9} />
+      <Glow x="54.2%" y="86.2%" size="16cqw" color="rgba(255,225,140,0.68)" duration={1.8} />
+      <Glow x="54.2%" y="93%" size="24cqw" color="rgba(255,205,110,0.45)" duration={2.4} />
+      <Glow x="93.5%" y="84%" size="20cqw" color="rgba(255,190,90,0.8)" kind="flicker" duration={2.3} delay={0.5} />
+
+      {/* Animated stars, golden floating sparkles & real photographic falling petals/golden leaves */}
+      <FxCanvas layers={["stars", "sparkles", "leaves"]} density={1.2} />
+
+      {/* Twinkle glints on the stardust star burst & filmstrip */}
+      <motion.div animate={rolling ? { opacity: 0 } : { opacity: 1 }} transition={{ duration: 0.25 }}>
+        <Twinkle x="17%" y="14.5%" size={15} delay={0.2} duration={2.6} />
+        <Twinkle x="88.5%" y="26.2%" size={17} delay={0.5} duration={2.4} />
+        <Twinkle x="54.2%" y="76.6%" size={14} delay={0.3} duration={2.3} />
+        <Twinkle x="83.3%" y="80.9%" size={11} delay={1.0} duration={2.8} />
+        <Twinkle x="94%" y="83.5%" size={11} delay={0.8} duration={2.9} />
       </motion.div>
+
+      {/* Golden portal burst on tap */}
+      <motion.div
+        aria-hidden
+        initial={{ opacity: 0, scale: 0.3 }}
+        animate={rolling ? { opacity: [0, 0.95, 0], scale: [0.3, 1.8, 2.8] } : { opacity: 0, scale: 0.3 }}
+        transition={{ duration: 0.95, ease: "easeOut" }}
+        className="pointer-events-none absolute top-[55%] left-1/2 z-30 h-[calc(76*var(--u))] w-[calc(76*var(--u))] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,235,170,0.88)_0%,rgba(243,210,122,0.28)_45%,transparent_72%)] blur-xl"
+      />
     </motion.div>
   );
 }

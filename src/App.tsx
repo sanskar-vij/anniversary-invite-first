@@ -4,6 +4,9 @@ import bgCover from "@/assets/bg-cover.webp";
 import bgInvite from "@/assets/bg-invite.webp";
 import bgJourney from "@/assets/bg-journey.webp";
 import bgRsvp from "@/assets/bg-rsvp.webp";
+import coverBg from "@/assets/scene/cover-bg.webp";
+import inviteBg from "@/assets/scene/invite-bg.webp";
+import journeyBg from "@/assets/scene/journey-bg.webp";
 import FxCanvas from "@/components/FxCanvas";
 import { MusicPlayer } from "@/components/MusicPlayer";
 import { Nav } from "@/components/Nav";
@@ -18,19 +21,35 @@ import JourneyPage from "@/pages/JourneyPage";
 import RsvpPage from "@/pages/RsvpPage";
 
 const BACKDROPS = [bgCover, bgInvite, bgJourney, bgRsvp];
+const PRELOAD_SCENES = [coverBg, inviteBg, journeyBg, bgRsvp];
+
+const EASE_SILK = [0.22, 1, 0.36, 1] as const;
 
 const pageVariants: Variants = {
-  enter: (d: number) => ({ x: d >= 0 ? "70%" : "-70%", opacity: 0, scale: 1.04 }),
+  enter: (d: number) => ({
+    x: d >= 0 ? "22%" : "-22%",
+    opacity: 0,
+    scale: 1.015,
+  }),
   center: {
     x: 0,
     opacity: 1,
     scale: 1,
-    transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
+    transition: {
+      x: { duration: 0.78, ease: EASE_SILK },
+      scale: { duration: 0.78, ease: EASE_SILK },
+      opacity: { duration: 0.62, ease: "easeOut" },
+    },
   },
   exit: (d: number) => ({
-    x: d >= 0 ? "-35%" : "35%",
+    x: d >= 0 ? "-16%" : "16%",
     opacity: 0,
-    transition: { duration: 0.55, ease: [0.4, 0, 0.2, 1] },
+    scale: 0.985,
+    transition: {
+      x: { duration: 0.68, ease: EASE_SILK },
+      scale: { duration: 0.68, ease: EASE_SILK },
+      opacity: { duration: 0.48, ease: "easeInOut" },
+    },
   }),
 };
 
@@ -40,6 +59,15 @@ export default function App() {
   const [revealed, setRevealed] = useState(false);
   const [introDone, setIntroDone] = useState(false);
   const isWide = useMediaQuery("(min-width: 461px)");
+
+  // Pre-decode scene backgrounds so page transitions never stutter on first swipe
+  useEffect(() => {
+    PRELOAD_SCENES.forEach((src) => {
+      const img = new Image();
+      img.src = src;
+      img.decode?.().catch(() => {});
+    });
+  }, []);
 
   const swipe = useSwipe({
     onSwipeLeft: () => go(index + 1),
@@ -101,10 +129,19 @@ export default function App() {
             initial="enter"
             animate="center"
             exit="exit"
-            className="absolute inset-0 overflow-hidden"
+            className="absolute inset-0 overflow-hidden will-change-[transform,opacity]"
             aria-label={PAGE_IDS[index]}
           >
-            {revealed && pages[index]}
+            {revealed && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.85, ease: EASE_SILK }}
+                className="relative h-full w-full"
+              >
+                {pages[index]}
+              </motion.div>
+            )}
           </motion.section>
         </AnimatePresence>
 

@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
+import petalLeafSprites from "@/assets/scene/petal-leaf-sprites.jpg";
 import { cn } from "@/utils/cn";
 
-export type FxLayer = "stars" | "sparkles" | "petals" | "hearts" | "fireworks";
+export type FxLayer = "stars" | "sparkles" | "petals" | "leaves" | "hearts" | "fireworks";
 
 interface FxCanvasProps {
   layers: FxLayer[];
@@ -36,6 +37,19 @@ interface Petal {
   phase: number;
   amp: number;
   hue: number;
+}
+interface Leaf {
+  x: number;
+  y: number;
+  size: number;
+  vy: number;
+  vx: number;
+  rot: number;
+  vr: number;
+  phase: number;
+  amp: number;
+  flutterSpeed: number;
+  kind: "goldLeaf" | "creamPetal";
 }
 interface Heart {
   x: number;
@@ -78,6 +92,31 @@ function heartPath(ctx: CanvasRenderingContext2D, x: number, y: number, s: numbe
   ctx.closePath();
 }
 
+function extractSprite(
+  img: HTMLImageElement,
+  sx: number,
+  sy: number,
+  sw: number,
+  sh: number,
+): HTMLCanvasElement {
+  const c = document.createElement("canvas");
+  c.width = sw;
+  c.height = sh;
+  const g = c.getContext("2d");
+  if (!g) return c;
+  g.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+  const frame = g.getImageData(0, 0, sw, sh);
+  const d = frame.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const lum = Math.max(d[i], d[i + 1], d[i + 2]);
+    // Smoothly key out pure pitch-black studio background while preserving soft natural rim edges
+    const alpha = lum <= 14 ? 0 : lum >= 38 ? 1 : (lum - 14) / 24;
+    d[i + 3] = Math.round(alpha * 255);
+  }
+  g.putImageData(frame, 0, 0);
+  return c;
+}
+
 export default function FxCanvas({ layers, className, density = 1 }: FxCanvasProps) {
   const ref = useRef<HTMLCanvasElement>(null);
   const key = layers.join("|");
@@ -98,9 +137,25 @@ export default function FxCanvas({ layers, className, density = 1 }: FxCanvasPro
     let stars: Star[] = [];
     let sparkles: Sparkle[] = [];
     let petals: Petal[] = [];
+    let leaves: Leaf[] = [];
     let hearts: Heart[] = [];
     let fireworks: Firework[] = [];
     let nextFirework = 400;
+    let petalSprite: HTMLCanvasElement | null = null;
+    let leafSprite: HTMLCanvasElement | null = null;
+    let disposed = false;
+
+    if (has("leaves")) {
+      const spriteImg = new Image();
+      spriteImg.onload = () => {
+        if (disposed || !spriteImg.naturalWidth) return;
+        const halfW = Math.floor(spriteImg.naturalWidth / 2);
+        const hImg = spriteImg.naturalHeight;
+        petalSprite = extractSprite(spriteImg, 0, 0, halfW, hImg);
+        leafSprite = extractSprite(spriteImg, halfW, 0, spriteImg.naturalWidth - halfW, hImg);
+      };
+      spriteImg.src = petalLeafSprites;
+    }
 
     const newSparkle = (seed = false): Sparkle => ({
       x: Math.random() * w,
@@ -122,6 +177,19 @@ export default function FxCanvas({ layers, className, density = 1 }: FxCanvasPro
       phase: Math.random() * Math.PI * 2,
       amp: rand(0.3, 0.8),
       hue: rand(335, 350),
+    });
+    const newLeaf = (seed = false): Leaf => ({
+      x: Math.random() * w,
+      y: seed ? Math.random() * h : -32,
+      size: rand(14, 28),
+      vy: rand(0.42, 0.92),
+      vx: rand(-0.18, 0.22),
+      rot: Math.random() * Math.PI * 2,
+      vr: rand(-0.02, 0.02),
+      phase: Math.random() * Math.PI * 2,
+      amp: rand(0.45, 1.0),
+      flutterSpeed: rand(0.025, 0.05),
+      kind: Math.random() < 0.42 ? "goldLeaf" : "creamPetal",
     });
     const newHeart = (seed = false): Heart => ({
       x: rand(0.08, 0.92) * w,
@@ -185,6 +253,9 @@ export default function FxCanvas({ layers, className, density = 1 }: FxCanvasPro
         : [];
       petals = has("petals")
         ? Array.from({ length: Math.round(14 * density) }, () => newPetal(true))
+        : [];
+      leaves = has("leaves")
+        ? Array.from({ length: Math.round(20 * density) }, () => newLeaf(true))
         : [];
       hearts = has("hearts")
         ? Array.from({ length: Math.round(10 * density) }, () => newHeart(true))
@@ -277,6 +348,33 @@ export default function FxCanvas({ layers, className, density = 1 }: FxCanvasPro
         ctx.restore();
       }
 
+      // falling real photographic golden leaves & cream rose petals with 3D flutter
+      if (petalSprite && leafSprite) {
+        for (let i = 0; i < leaves.length; i++) {
+          const p = leaves[i];
+          p.y += p.vy * dt;
+          p.x += (p.vx + Math.sin(t * 0.022 + p.phase) * p.amp) * dt;
+          p.rot += p.vr * dt;
+          if (p.y > h + 36 || p.x < -40 || p.x > w + 40) {
+            leaves[i] = newLeaf();
+            continue;
+          }
+          const edgeFade = Math.min(1, (p.y + 32) / 70) * Math.min(1, (h - p.y + 24) / 90);
+          const flutter = 0.45 + 0.55 * Math.abs(Math.cos(t * p.flutterSpeed + p.phase));
+          const sprite = p.kind === "goldLeaf" ? leafSprite : petalSprite;
+          const drawW = p.size * 1.45;
+          const drawH = drawW * (sprite.height / sprite.width);
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.scale(flutter, 1);
+          ctx.globalAlpha = 0.9 * Math.max(0, edgeFade);
+          ctx.drawImage(sprite, -drawW / 2, -drawH / 2, drawW, drawH);
+          ctx.restore();
+        }
+      }
+
       // rising golden hearts
       for (let i = 0; i < hearts.length; i++) {
         const p = hearts[i];
@@ -366,6 +464,7 @@ export default function FxCanvas({ layers, className, density = 1 }: FxCanvasPro
     raf = requestAnimationFrame(frame);
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(raf);
       ro.disconnect();
     };

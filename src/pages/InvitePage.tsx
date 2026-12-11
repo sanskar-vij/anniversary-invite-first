@@ -21,13 +21,13 @@ function DetailRow({ icon, label, value, sub }: DetailRowProps) {
         {icon}
       </span>
       <div className="min-w-0 font-serif leading-tight text-cream">
-        <div className="flex flex-wrap items-baseline gap-x-[calc(1.3*var(--u))]">
-          <span className="text-[length:calc(3.1*var(--u))] font-semibold tracking-wider text-gold-200 uppercase">
+        <div className="flex flex-wrap items-baseline gap-x-[calc(1.2*var(--u))]">
+          <span className="text-[length:calc(2.85*var(--u))] font-semibold tracking-wider text-gold-200 uppercase">
             {label}
           </span>
-          <span className="text-[length:calc(3.8*var(--u))] font-medium text-cream text-glow">{value}</span>
+          <span className="text-[length:calc(3.6*var(--u))] font-semibold text-cream text-glow">{value}</span>
         </div>
-        <div className="text-[length:calc(2.9*var(--u))] italic text-gold-100/85">{sub}</div>
+        <div className="text-[length:calc(2.8*var(--u))] font-medium italic text-gold-100/95">{sub}</div>
       </div>
     </div>
   );
@@ -53,8 +53,8 @@ export default function InvitePage() {
       </SceneFrame>
 
       {/* soft vignette + central sky scrim for crisp text legibility */}
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(5,8,30,0.48)_100%)]" />
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_52%_36%_at_52%_33%,rgba(6,10,30,0.62)_0%,rgba(6,10,30,0.28)_58%,transparent_100%)]" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(5,8,30,0.52)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_58%_42%_at_52%_33%,rgba(4,7,24,0.74)_0%,rgba(4,7,24,0.42)_58%,transparent_100%)]" />
 
       {/* lanterns, champagne bubbles & candle flicker */}
       <Glow x="77.5%" y="13%" size="24cqw" color="rgba(255,190,90,0.75)" kind="flicker" duration={3.1} />
@@ -71,12 +71,12 @@ export default function InvitePage() {
       <Twinkle x="88%" y="52%" size={11} delay={0.9} duration={2.7} />
 
       {/* ------- opening line (clear of top-left blossoms & right lanterns) ------- */}
-      <RevealGroup delay={0.2} className="absolute top-[11.8%] right-[25%] left-[25%] z-10 text-center">
+      <RevealGroup delay={0.2} className="absolute top-[11%] right-[18%] left-[18%] z-10 text-center">
         <Reveal className="flex justify-center">
-          <HeartIcon className="animate-heartbeat h-[calc(2.8*var(--u))] w-[calc(2.8*var(--u))] text-gold-300 drop-shadow-[0_0_6px_rgba(255,210,120,.9)]" />
+          <HeartIcon className="animate-heartbeat h-[calc(2.6*var(--u))] w-[calc(2.6*var(--u))] text-gold-300 drop-shadow-[0_0_6px_rgba(255,210,120,.9)]" />
         </Reveal>
-        <Reveal className="mt-[calc(0.8*var(--u))]">
-          <p className="font-serif text-[length:calc(3.6*var(--u))] leading-snug italic text-cream text-glow">
+        <Reveal className="mt-[calc(0.6*var(--u))]">
+          <p className="font-serif text-[length:calc(3.4*var(--u))] font-medium leading-snug italic text-cream text-glow">
             {EVENT.inviteIntro[0]}
             <br />
             {EVENT.inviteIntro[1]}
@@ -88,28 +88,28 @@ export default function InvitePage() {
       <RevealGroup
         delay={0.55}
         stagger={0.14}
-        className="absolute top-[20.5%] right-[7%] left-[15%] z-10 flex flex-col items-center text-center"
+        className="absolute top-[20.8%] right-[7%] left-[15%] z-10 flex flex-col items-center text-center"
       >
-        <Reveal variant={zoomIn} className="-translate-x-[6%]">
-          <span className="gold-text font-script text-[length:calc(12.2*var(--u))] leading-[1.05] whitespace-nowrap">
+        <Reveal variant={zoomIn} className="-translate-x-[5%]">
+          <span className="gold-text font-script text-[length:calc(10.5*var(--u))] leading-[1.08] whitespace-nowrap">
             {EVENT.titleScript[0]}
           </span>
         </Reveal>
-        <Reveal variant={zoomIn} className="-mt-[calc(4.2*var(--u))] translate-x-[2%]">
-          <span className="gold-text font-script text-[length:calc(12.2*var(--u))] leading-[1.05] whitespace-nowrap">
+        <Reveal variant={zoomIn} className="-mt-[calc(2*var(--u))] translate-x-[1%]">
+          <span className="gold-text font-script text-[length:calc(10.2*var(--u))] leading-[1.08] whitespace-nowrap">
             {EVENT.titleScript[1]}
           </span>
         </Reveal>
-        <Reveal className="-mt-[calc(1.2*var(--u))]">
-          <span className="font-serif text-[length:calc(7.4*var(--u))] leading-none tracking-[0.05em] text-cream text-glow">
+        <Reveal className="-mt-[calc(0.4*var(--u))]">
+          <span className="font-serif text-[length:calc(6.6*var(--u))] font-semibold leading-none tracking-[0.04em] text-cream text-glow">
             {EVENT.titleSerif}
           </span>
         </Reveal>
         <Reveal className="mt-[calc(0.7*var(--u))] flex w-full justify-center">
           <HeartDivider width="54%" delay={1.2} />
         </Reveal>
-        <Reveal className="mt-[calc(1.6*var(--u))]">
-          <p className="font-serif text-[length:calc(3.9*var(--u))] leading-[1.24] text-cream text-glow">
+        <Reveal className="mt-[calc(1.4*var(--u))]">
+          <p className="font-serif text-[length:calc(3.75*var(--u))] font-medium leading-[1.28] text-cream text-glow">
             {EVENT.inviteBody.map((line) => (
               <span key={line} className="block">
                 {line}
@@ -121,7 +121,7 @@ export default function InvitePage() {
 
       {/* ------- translucent event details card (clear of champagne glasses & roses) ------- */}
       <RevealGroup delay={1.55} stagger={0.16} className="absolute top-[58.5%] right-[4.5%] left-[40%] z-10">
-        <div className="flex flex-col gap-[calc(1.6*var(--u))] rounded-2xl border border-gold-300/40 bg-navy-950/65 px-[calc(3.4*var(--u))] py-[calc(2.3*var(--u))] shadow-[0_14px_38px_rgba(0,0,0,0.55),inset_0_0_24px_rgba(243,210,122,0.08)] backdrop-blur-md">
+        <div className="flex flex-col gap-[calc(1.6*var(--u))] rounded-2xl border border-gold-300/50 bg-navy-950/82 px-[calc(3.4*var(--u))] py-[calc(2.3*var(--u))] shadow-[0_14px_38px_rgba(0,0,0,0.68),inset_0_0_24px_rgba(243,210,122,0.1)] backdrop-blur-md">
           <Reveal variant={slideLeft}>
             <DetailRow icon={<CalendarIcon />} {...EVENT.date} />
           </Reveal>

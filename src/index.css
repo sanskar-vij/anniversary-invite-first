@@ -1,9 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --font-script: "Great Vibes", "Brush Script MT", cursive;
-  --font-serif: "Cormorant Garamond", "Times New Roman", serif;
+  --font-script: "Playfair Display", Georgia, serif;
+  --font-calligraphy: "Playfair Display", Georgia, serif;
+  --font-serif: "EB Garamond", Georgia, serif;
+  --font-display: "EB Garamond", Georgia, serif;
   --font-caps: "Cinzel", "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
   --color-gold-100: #fff6dc;
   --color-gold-200: #f9e7b3;
@@ -12,7 +15,7 @@
   --color-gold-500: #d4a53a;
   --color-gold-600: #c08f2c;
   --color-gold-700: #a2741f;
-  --color-cream: #f7ead2;
+  --color-cream: #fff6e6;
   --color-navy-950: #060a1e;
   --color-navy-900: #0b1030;
   --color-navy-800: #141a4a;
@@ -226,6 +229,13 @@
   }
 }
 
+/* ---------- Editorial italic styling for script headings ---------- */
+.font-script,
+.font-calligraphy {
+  font-style: italic;
+  font-weight: 600;
+}
+
 /* ---------- Gold gradient text with a travelling shimmer ---------- */
 .gold-text {
   display: inline-block;
@@ -239,11 +249,11 @@
     ),
     linear-gradient(
       180deg,
-      #fff6d2 0%,
-      #f8dd95 28%,
-      #dcae47 52%,
-      #fae8b4 72%,
-      #c2912f 100%
+      #fffbe6 0%,
+      #fce8a6 32%,
+      #f1c453 58%,
+      #fff1c2 80%,
+      #d8a236 100%
     );
   background-size:
     260% 100%,
@@ -257,9 +267,9 @@
   -webkit-text-fill-color: transparent;
   color: transparent;
   animation: shimmer 6.5s ease-in-out infinite;
-  filter: drop-shadow(0 0 10px rgba(255, 206, 110, 0.4))
-    drop-shadow(0 2px 6px rgba(4, 7, 24, 0.88))
-    drop-shadow(0 1px 2px rgba(0, 0, 0, 0.85));
+  filter: drop-shadow(0 0 10px rgba(255, 215, 120, 0.5))
+    drop-shadow(0 2px 10px rgba(3, 5, 18, 0.96))
+    drop-shadow(0 1px 3px rgba(0, 0, 0, 0.95));
 }
 
 .gold-text-dark {
@@ -274,10 +284,10 @@
 
 .text-glow {
   text-shadow:
-    0 2px 10px rgba(4, 7, 24, 0.94),
-    0 0 18px rgba(4, 7, 24, 0.8),
-    0 0 12px rgba(255, 220, 150, 0.42),
-    0 1px 2px rgba(0, 0, 0, 0.85);
+    0 2px 12px rgba(3, 5, 18, 0.98),
+    0 0 22px rgba(3, 5, 18, 0.92),
+    0 1px 3px rgba(0, 0, 0, 0.95),
+    0 0 12px rgba(255, 224, 155, 0.42);
 }
 
 .text-shadow-soft {
