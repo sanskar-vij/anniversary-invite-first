@@ -22,11 +22,21 @@ export default function CoverPage() {
           className="animate-moon absolute top-[14.2%] left-[49.8%] w-[40.5%] -translate-x-1/2 -translate-y-1/2"
         />
 
-        {/* animated hourglass video resting cleanly on the wooden dock */}
+        {/* contact shadow & warm amber reflection grounding the hourglass pedestal onto the open wooden dock */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute top-[73.4%] left-[8.5%] h-[4.5%] w-[41%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(3,2,1,0.95)_0%,rgba(8,4,1,0.72)_50%,transparent_78%)] blur-[3px]"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute top-[74.8%] left-[12%] h-[3.8%] w-[34%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,188,82,0.24)_0%,transparent_72%)] blur-md"
+        />
+
+        {/* animated hourglass resting solidly on the open wooden dock clear of the left roses */}
         <ChromaVideo
           src={hourglassVideo}
           poster={coverHourglass}
-          className="absolute top-[25.5%] left-[1%] aspect-[9/16] w-[52%] [mask-image:radial-gradient(ellipse_92%_94%_at_55%_48%,black_84%,transparent_100%)]"
+          className="pointer-events-none absolute top-[27.2%] left-[4.8%] aspect-[9/16] w-[48.5%]"
         />
       </SceneFrame>
 
